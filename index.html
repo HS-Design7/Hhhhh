@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوة زفاف | أحمد وسارة</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at top, #4a1219 0%, #24070b 65%, #120305 100%);
+    font-family: 'Tajawal', sans-serif;
+    overflow-x: hidden;
+    padding: 20px 14px;
+    color: #3a1a1d;
+  }
+
+  .scene {
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+    min-height: 540px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1400px;
+  }
+
+  /* الظرف العنابي بملمس ورقي فاخر */
+  .envelope {
+    position: relative;
+    width: 100%;
+    height: 540px;
+    background: #651520;
+    background-image:
+      radial-gradient(rgba(255,255,255,0.045) 1px, transparent 0),
+      radial-gradient(rgba(0,0,0,0.09) 1px, transparent 0);
+    background-size: 5px 5px, 9px 9px;
+    background-position: 0 0, 2px 3px;
+    border-radius: 12px;
+    box-shadow: 0 30px 65px rgba(0,0,0,0.72), inset 0 0 55px rgba(0,0,0,0.45);
+    overflow: hidden;
+    transition: height 0.9s cubic-bezier(0.4, 0, 0.2, 1), background 0.8s ease;
+  }
+
+  /* طيات الظرف */
+  .flap {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition: transform 1.05s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.75s ease;
+  }
+  .flap-left {
+    clip-path: polygon(0 0, 50% 50%, 0 100%);
+    background: linear-gradient(135deg, #7e1c29 0%, #521018 100%);
+    z-index: 3;
+  }
+  .flap-right {
+    clip-path: polygon(100% 0, 50% 50%, 100% 100%);
+    background: linear-gradient(225deg, #7e1c29 0%, #521018 100%);
+    z-index: 3;
+  }
+  .flap-bottom {
+    clip-path: polygon(0 100%, 50% 47%, 100% 100%);
+    background: linear-gradient(0deg, #58111a 0%, #7f1c29 100%);
+    z-index: 4;
+    filter: drop-shadow(0 -3px 6px rgba(0,0,0,0.28));
+  }
+  .flap-top {
+    clip-path: polygon(0 0, 100% 0, 50% 53%);
+    background: linear-gradient(180deg, #8f2230 0%, #5d131d 100%);
+    transform-origin: top center;
+    z-index: 5;
+    filter: drop-shadow(0 8px 14px rgba(0,0,0,0.5));
+  }
+
+  /* خط ذهبي رفيع على حواف الطية العلوية */
+  .flap-top::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(212,175,55,0.22), transparent 60%);
+    pointer-events: none;
+  }
+
+  /* الختم الشمعي الذهبي الواقعي */
+  .wax-seal-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 6;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.45s ease, opacity 0.45s ease;
+    animation: sealPulse 2.4s infinite;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.65));
+  }
+  .wax-seal-btn:hover { transform: translate(-50%, -50%) scale(1.07); }
+
+  .wax-outer {
+    width: 96px;
+    height: 96px;
+    border-radius: 47% 53% 49% 51% / 52% 48% 53% 47%;
+    background: radial-gradient(circle at 30% 28%, #fff1b8 0%, #e0ba4d 32%, #b5891d 68%, #735309 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 3px 8px rgba(255,255,255,0.65), inset 0 -5px 10px rgba(0,0,0,0.45);
+  }
+  .wax-inner {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 2px solid rgba(115, 83, 9, 0.55);
+    background: radial-gradient(circle at 35% 30%, #f5dc88 0%, #cfa531 55%, #9c7414 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 3px 6px rgba(0,0,0,0.32), 0 1px 3px rgba(255,255,255,0.45);
+    font-family: 'Amiri', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #543b05;
+    letter-spacing: 1px;
+  }
+
+  @keyframes sealPulse {
+    0%, 100% { filter: drop-shadow(0 10px 20px rgba(0,0,0,0.65)); }
+    50% { filter: drop-shadow(0 10px 28px rgba(212,175,55,0.6)); }
+  }
+
+  .hint {
+    margin-top: 18px;
+    color: #e8cf86;
+    font-size: 13.5px;
+    letter-spacing: 0.4px;
+    text-align: center;
+    transition: opacity 0.4s ease;
+  }
+
+  /* البطاقة الداخلية الفاخرة */
+  .card {
+    position: absolute;
+    inset: 12px;
+    background: #fcf8f0;
+    background-image: radial-gradient(rgba(180,145,60,0.06) 1px, transparent 0);
+    background-size: 12px 12px;
+    border-radius: 10px;
+    border: 1.5px solid #c9a13b;
+    box-shadow: inset 0 0 0 6px #fcf8f0, inset 0 0 0 7px rgba(201,161,59,0.5), 0 18px 40px rgba(0,0,0,0.4);
+    z-index: 2;
+    padding: 28px 20px 24px;
+    text-align: center;
+    overflow-y: auto;
+    opacity: 0;
+    transform: translateY(28px) scale(0.94);
+    transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.32s;
+  }
+
+  /* زخارف الزوايا الذهبية */
+  .corner {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-color: #c9a13b;
+    border-style: solid;
+    opacity: 0.8;
+    pointer-events: none;
+  }
+  .c-tl { top: 14px; left: 14px; border-width: 2px 0 0 2px; }
+  .c-tr { top: 14px; right: 14px; border-width: 2px 2px 0 0; }
+  .c-bl { bottom: 14px; left: 14px; border-width: 0 0 2px 2px; }
+  .c-br { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; }
+
+  .bismillah {
+    font-family: 'Amiri', serif;
+    font-size: 15px;
+    color: #9e7b1c;
+    margin-bottom: 6px;
+  }
+  .tagline {
+    font-size: 12px;
+    color: #7c5c5f;
+    margin-bottom: 10px;
+  }
+  .names {
+    font-family: 'Amiri', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: #651520;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .divider {
+    width: 68%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #c9a13b, transparent);
+    margin: 10px auto 14px;
+  }
+  .date-main {
+    font-size: 15px;
+    font-weight: 700;
+    color: #4f141c;
+    margin-bottom: 4px;
+  }
+  .venue {
+    font-size: 13.5px;
+    color: #5b3b3e;
+    margin-bottom: 16px;
+  }
+
+  /* العدّاد التنازلي */
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin: 0 auto 18px;
+    max-width: 290px;
+  }
+  .cd-box {
+    background: #651520;
+    color: #f8e9b5;
+    border-radius: 7px;
+    padding: 8px 4px;
+    border: 1px solid rgba(212,175,55,0.45);
+  }
+  .cd-num {
+    display: block;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .cd-label {
+    font-size: 10px;
+    color: #e6d19a;
+  }
+
+  /* الشريط الزمني للحفل */
+  .timeline {
+    text-align: right;
+    border-top: 1px dashed rgba(201,161,59,0.55);
+    border-bottom: 1px dashed rgba(201,161,59,0.55);
+    padding: 12px 10px;
+    margin: 0 auto 18px;
+    max-width: 290px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+    font-size: 12px;
+    color: #4b2b2e;
+  }
+  .t-item strong {
+    color: #651520;
+    display: block;
+    font-size: 12px;
+  }
+
+  /* الأزرار */
+  .buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 260px;
+    margin: 0 auto 12px;
+  }
+  .btn {
+    display: block;
+    text-decoration: none;
+    padding: 11px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+  .btn-map { background: #651520; color: #fff; }
+  .btn-rsvp { background: linear-gradient(135deg, #e0ba4d, #b88e1f); color: #2b1800; }
+
+  .note {
+    font-size: 11px;
+    color: #846568;
+    margin-top: 4px;
+  }
+
+  /* حالة الفتح */
+  .opened .envelope {
+    height: 610px;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+  }
+  .opened .wax-seal-btn {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.45);
+    pointer-events: none;
+  }
+  .opened .flap-top { transform: rotateX(180deg); opacity: 0; }
+  .opened .flap-left { transform: translateX(-110%); opacity: 0; }
+  .opened .flap-right { transform: translateX(110%); opacity: 0; }
+  .opened .flap-bottom { transform: translateY(110%); opacity: 0; }
+  .opened .card {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    z-index: 10;
+  }
+  .opened + .hint { opacity: 0; }
+</style>
+</head>
+<body>
+
+  <div class="scene" id="scene">
+    <div class="envelope">
+      <!-- البطاقة الداخلية الفاخرة -->
+      <div class="card">
+        <div class="corner c-tl"></div>
+        <div class="corner c-tr"></div>
+        <div class="corner c-bl"></div>
+        <div class="corner c-br"></div>
+
+        <div class="bismillah">بارك الله لهما وبارك عليهما</div>
+        <div class="tagline">بكل محبة وسرور، نتشرف بدعوتكم لحضور حفل زفاف</div>
+        <div class="names">أحمد &amp; سارة</div>
+        <div class="divider"></div>
+        <div class="date-main">الجمعة، 20 آب 2027</div>
+        <div class="venue">صالة الياسمين – دمشق</div>
+
+        <!-- العدّاد التنازلي -->
+        <div class="countdown" id="countdown">
+          <div class="cd-box"><span class="cd-num" id="days">--</span><span class="cd-label">يوم</span></div>
+          <div class="cd-box"><span class="cd-num" id="hours">--</span><span class="cd-label">ساعة</span></div>
+          <div class="cd-box"><span class="cd-num" id="minutes">--</span><span class="cd-label">دقيقة</span></div>
+          <div class="cd-box"><span class="cd-num" id="seconds">--</span><span class="cd-label">ثانية</span></div>
+        </div>
+
+        <!-- برنامج الحفل -->
+        <div class="timeline">
+          <div class="t-item"><strong>8:00 م</strong>استقبال الضيوف</div>
+          <div class="t-item"><strong>8:45 م</strong>الزفة والدخول</div>
+          <div class="t-item"><strong>9:30 م</strong>تقديم العشاء</div>
+          <div class="t-item"><strong>10:30 م</strong>السهرة والفرح</div>
+        </div>
+
+        <!-- أزرار التفاعل -->
+        <div class="buttons">
+          <a class="btn btn-map" href="https://maps.google.com" target="_blank">موقع الصالة على الخريطة</a>
+          <a class="btn btn-rsvp" href="https://wa.me/963900000000?text=مبارك%20سلفاً،%20أؤكد%20حضوري%20لحفل%20الزفاف" target="_blank">تأكيد الحضور عبر واتساب</a>
+        </div>
+
+        <div class="note">حضوركم يضفي على ليلتنا فرحاً لا يُنسى</div>
+      </div>
+
+      <!-- طيات الظرف -->
+      <div class="flap flap-left"></div>
+      <div class="flap flap-right"></div>
+      <div class="flap flap-bottom"></div>
+      <div class="flap flap-top"></div>
+
+      <!-- الختم الشمعي -->
+      <button class="wax-seal-btn" onclick="openInvite()" aria-label="فتح الدعوة">
+        <div class="wax-outer">
+          <div class="wax-inner">A&amp;S</div>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <div class="hint">اضغط على الختم الشمعي لفتح الدعوة</div>
+
+  <script>
+    function openInvite() {
+      document.getElementById('scene').classList.add('opened');
+    }
+
+    // تاريخ الزفاف للعدّاد التنازلي (عدّله ليطابق تاريخ العميل)
+    const weddingDate = new Date("2027-08-20T20:00:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = weddingDate - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdown").innerHTML =
+          '<div style="grid-column: span 4; color:#651520; font-weight:700; padding:6px 0;">بدأ حفلنا السعيد 🎉</div>';
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById("days").textContent = d;
+      document.getElementById("hours").textContent = String(h).padStart(2, '0');
+      document.getElementById("minutes").textContent = String(m).padStart(2, '0');
+      document.getElementById("seconds").textContent = String(s).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+
+</body>
+</html>
